@@ -18,7 +18,17 @@ target_link_libraries(test_subnormals PRIVATE Catch2::Catch2)
 
 add_executable(test_coverage test_coverage.cpp)
 target_compile_options(test_coverage PUBLIC  -fprofile-arcs -ftest-coverage -O0)
-target_link_libraries(test_coverage PRIVATE Catch2::Catch2 gcov)
+if(UNIX AND NOT APPLE)
+    target_link_libraries(test_coverage PRIVATE Catch2::Catch2 gcov)
+else()
+    target_link_libraries(test_coverage PRIVATE Catch2::Catch2)
+endif()
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(test_coverage PRIVATE -fprofile-instr-generate -fcoverage-mapping)
+    target_link_options(test_coverage PRIVATE -fprofile-instr-generate -fcoverage-mapping)
+endif()
+
 
 
 add_dependencies(tests test_init test_subnormals test_coverage)

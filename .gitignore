@@ -49,3 +49,5 @@ doc/build/
 cppposit_docs/
 # file for developers
 my_*.*
+
+.DS_Store
